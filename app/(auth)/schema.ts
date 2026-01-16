@@ -8,8 +8,10 @@ export const loginSchema = z.object({
 export type LoginData = z.infer<typeof loginSchema>;
 
 export const registerSchema = z.object({
-    name: z.string().min(2, { message: "Enter your name" }),
+    firstname: z.string().min(2, { message: "Minimum 2 characters" }),
+    lastname: z.string().min(2, { message: "Minimum 2 characters" }),
     email: z.email({ message: "Enter a valid email" }),
+    username: z.string().min(3, { message: "Minimum 3 characters" }),
     password: z.string().min(6, { message: "Minimum 6 characters" }),
     confirmPassword: z.string().min(6, { message: "Minimum 6 characters" }),
 }).refine((v) => v.password === v.confirmPassword, {

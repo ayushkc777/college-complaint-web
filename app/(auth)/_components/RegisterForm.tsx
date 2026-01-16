@@ -5,8 +5,9 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { RegisterData, registerSchema } from "../schema";
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { handleRegister } from "@/lib/actions/auth-action";
 
 export default function RegisterForm() {
     const router = useRouter();
@@ -20,31 +21,66 @@ export default function RegisterForm() {
     });
 
     const [pending, setTransition] = useTransition()
+    const [error, setError] = useState<string | null>(null);
 
     const submit = async (values: RegisterData) => {
-        setTransition( async () => {
-            await new Promise((resolve) => setTimeout(resolve, 1000));
-            router.push("/login");
-        })
+        setError(null);
+        setTransition(async () => {
+            try {
+
+                const response = await handleRegister(values);
+                if (!response.success) {
+                    throw new Error(response.message);
+                }
+                if (response.success) {
+                    router.push("/login");
+                } else {
+                    setError('Registration failed');
+                }
+
+            } catch (err: Error | any) {
+                setError(err.message || 'Registration failed');
+            }
+        });
         // GO TO LOGIN PAGE
         console.log("register", values);
     };
 
     return (
         <form onSubmit={handleSubmit(submit)} className="space-y-4">
-            <div className="space-y-1">
-                <label className="text-sm font-medium" htmlFor="name">Full name</label>
-                <input
-                    id="name"
-                    type="text"
-                    autoComplete="name"
-                    className="h-10 w-full rounded-md border border-black/10 dark:border-white/15 bg-background px-3 text-sm outline-none focus:border-foreground/40"
-                    {...register("name")}
-                    placeholder="Jane Doe"
-                />
-                {errors.name?.message && (
-                    <p className="text-xs text-red-600">{errors.name.message}</p>
-                )}
+            {error && (
+                <p className="text-sm text-red-600">{error}</p>
+            )}
+            <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-1">
+                    <label className="text-sm font-medium" htmlFor="firstname">First name</label>
+                    <input
+                        id="firstname"
+                        type="text"
+                        autoComplete="given-name"
+                        className="h-10 w-full rounded-md border border-black/10 dark:border-white/15 bg-background px-3 text-sm outline-none focus:border-foreground/40"
+                        {...register("firstname")}
+                        placeholder="Jane"
+                    />
+                    {errors.firstname?.message && (
+                        <p className="text-xs text-red-600">{errors.firstname.message}</p>
+                    )}
+                </div>
+
+                <div className="space-y-1">
+                    <label className="text-sm font-medium" htmlFor="lastname">Last name</label>
+                    <input
+                        id="lastname"
+                        type="text"
+                        autoComplete="family-name"
+                        className="h-10 w-full rounded-md border border-black/10 dark:border-white/15 bg-background px-3 text-sm outline-none focus:border-foreground/40"
+                        {...register("lastname")}
+                        placeholder="Doe"
+                    />
+                    {errors.lastname?.message && (
+                        <p className="text-xs text-red-600">{errors.lastname.message}</p>
+                    )}
+                </div>
             </div>
 
             <div className="space-y-1">
@@ -62,6 +98,20 @@ export default function RegisterForm() {
                 )}
             </div>
 
+            <div className="space-y-1">
+                <label className="text-sm font-medium" htmlFor="username">Username</label>
+                <input
+                    id="username"
+                    type="text"
+                    autoComplete="username"
+                    className="h-10 w-full rounded-md border border-black/10 dark:border-white/15 bg-background px-3 text-sm outline-none focus:border-foreground/40"
+                    {...register("username")}
+                    placeholder="Jane Doe"
+                />
+                {errors.username?.message && (
+                    <p className="text-xs text-red-600">{errors.username.message}</p>
+                )}
+            </div>
             <div className="space-y-1">
                 <label className="text-sm font-medium" htmlFor="password">Password</label>
                 <input
@@ -97,7 +147,7 @@ export default function RegisterForm() {
                 disabled={isSubmitting || pending}
                 className="h-10 w-full rounded-md bg-foreground text-background text-sm font-semibold hover:opacity-90 disabled:opacity-60"
             >
-                { isSubmitting || pending ? "Creating account..." : "Create account"}
+                {isSubmitting || pending ? "Creating account..." : "Create account"}
             </button>
 
             <div className="mt-1 text-center text-sm">
