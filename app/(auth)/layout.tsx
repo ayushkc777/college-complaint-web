@@ -7,8 +7,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
                 <div className="relative hidden md:block h-full overflow-hidden">
                     <Image
-                        src="/auth-illustration.svg"
-                        alt="Welcome illustration"
+                        src="/complain-illustration.png"
+                        alt="College Complaint Illustration"
                         fill
                         priority
                         className="object-cover"
