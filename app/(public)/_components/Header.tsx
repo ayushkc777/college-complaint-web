@@ -17,17 +17,17 @@ export default function Header() {
     const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname?.startsWith(href));
 
     return (
-        <header className="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-background/80 border-b border-black/10 dark:border-white/10">
+        <header className="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-background/80 border-b border-black/10 dark:border-slate-800">
             <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Global">
                 <div className="flex h-16 items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] w-full">
                     {/* Left: Logo */}
                     <div className="flex items-center gap-2">
                         <Link href="/" className="flex items-center gap-2 group">
-                            <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-foreground text-background font-semibold">
-                                M
+                            <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-blue-600 text-white font-semibold">
+                                C
                             </span>
-                            <span className="text-base font-semibold tracking-tight group-hover:opacity-80 transition-opacity">
-                                MyApp
+                            <span className="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-100 group-hover:opacity-80 transition-opacity">
+                                College Complain
                             </span>
                         </Link>
                     </div>
@@ -39,8 +39,8 @@ export default function Header() {
                                 key={link.href}
                                 href={link.href}
                                 className={
-                                    "text-sm font-medium transition-colors hover:text-foreground/80 " +
-                                    (isActive(link.href) ? "text-foreground" : "text-foreground/60")
+                                    "text-sm font-medium transition-colors hover:text-blue-600 dark:hover:text-blue-400 " +
+                                    (isActive(link.href) ? "text-blue-600 dark:text-blue-400" : "text-slate-500 dark:text-slate-300")
                                 }
                             >
                                 {link.label}
@@ -53,13 +53,13 @@ export default function Header() {
                         <div className="hidden sm:flex items-center gap-2">
                             <Link
                                 href="/login"
-                                className="h-9 px-3 inline-flex items-center justify-center rounded-md border border-black/10 dark:border-white/15 text-sm font-medium hover:bg-foreground/5 transition-colors"
+                                className="h-9 px-3 inline-flex items-center justify-center rounded-md border border-blue-100 text-sm font-medium text-slate-600 hover:border-blue-200 hover:text-blue-600 transition-colors dark:border-slate-700 dark:text-slate-200"
                             >
                                 Log in
                             </Link>
                             <Link
                                 href="/register"
-                                className="h-9 px-3 inline-flex items-center justify-center rounded-md bg-foreground text-background text-sm font-semibold hover:opacity-90 transition-opacity"
+                                className="h-9 px-3 inline-flex items-center justify-center rounded-md bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-opacity"
                             >
                                 Sign up
                             </Link>
@@ -74,7 +74,7 @@ export default function Header() {
                             onClick={() => setOpen((v) => !v)}
                             aria-label="Toggle menu"
                             aria-expanded={open}
-                            className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-md border border-black/10 dark:border-white/15 hover:bg-foreground/5 transition-colors"
+                            className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-md border border-blue-100 text-slate-600 hover:border-blue-200 hover:text-blue-600 transition-colors dark:border-slate-700 dark:text-slate-200"
                         >
                             {open ? (
                                 // Close icon
@@ -93,7 +93,7 @@ export default function Header() {
 
                 {/* Mobile panel */}
                 <div className={"md:hidden overflow-hidden transition-[max-height] duration-300 " + (open ? "max-h-96" : "max-h-0")}>
-                    <div className="pb-4 pt-2 border-t border-black/10 dark:border-white/10">
+                    <div className="pb-4 pt-2 border-t border-blue-100 dark:border-slate-800">
                         <div className="flex flex-col gap-2">
                             {NAV_LINKS.map((link) => (
                                 <Link
@@ -101,8 +101,8 @@ export default function Header() {
                                     href={link.href}
                                     onClick={() => setOpen(false)}
                                     className={
-                                        "rounded-md px-2 py-2 text-sm font-medium transition-colors hover:bg-foreground/5 " +
-                                        (isActive(link.href) ? "text-foreground" : "text-foreground/70")
+                                        "rounded-md px-2 py-2 text-sm font-medium transition-colors hover:bg-blue-50 dark:hover:bg-slate-800 " +
+                                        (isActive(link.href) ? "text-blue-600 dark:text-blue-400" : "text-slate-600 dark:text-slate-300")
                                     }
                                 >
                                     {link.label}
@@ -112,13 +112,13 @@ export default function Header() {
                             <div className="mt-2 flex items-center gap-2">
                                 <Link
                                     href="/login"
-                                    className="flex-1 h-9 px-3 inline-flex items-center justify-center rounded-md border border-black/10 dark:border-white/15 text-sm font-medium hover:bg-foreground/5 transition-colors"
+                                    className="flex-1 h-9 px-3 inline-flex items-center justify-center rounded-md border border-blue-100 text-sm font-medium text-slate-600 hover:border-blue-200 hover:text-blue-600 transition-colors dark:border-slate-700 dark:text-slate-200"
                                 >
                                     Log in
                                 </Link>
                                 <Link
                                     href="/register"
-                                    className="flex-1 h-9 px-3 inline-flex items-center justify-center rounded-md bg-foreground text-background text-sm font-semibold hover:opacity-90 transition-opacity"
+                                    className="flex-1 h-9 px-3 inline-flex items-center justify-center rounded-md bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-opacity"
                                 >
                                     Sign up
                                 </Link>
