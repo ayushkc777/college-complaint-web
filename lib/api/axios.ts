@@ -10,4 +10,16 @@ const axiosInstance = axios.create({
   },
 });
 
+axiosInstance.interceptors.request.use((config) => {
+  if (typeof window !== "undefined") {
+    const tokenMatch = document.cookie.match(/(?:^|; )auth_token=([^;]*)/);
+    const token = tokenMatch ? decodeURIComponent(tokenMatch[1]) : null;
+    if (token) {
+      config.headers = config.headers || {};
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+  }
+  return config;
+});
+
 export default axiosInstance;
