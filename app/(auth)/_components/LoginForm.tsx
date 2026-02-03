@@ -46,15 +46,15 @@ export default function LoginForm() {
     return (
         <form onSubmit={handleSubmit(submit)} className="space-y-4">
             {error && (
-                <p className="text-sm text-red-600">{error}</p>
+                <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-700 dark:border-rose-900/60 dark:bg-rose-900/30 dark:text-rose-200">{error}</p>
             )}
             <div className="space-y-1">
-                <label className="text-sm font-medium" htmlFor="email">Email</label>
+                <label className="text-sm font-medium text-slate-700 dark:text-slate-200" htmlFor="email">Email</label>
                 <input
                     id="email"
                     type="email"
                     autoComplete="email"
-                    className="h-10 w-full rounded-md border border-black/10 dark:border-white/15 bg-background px-3 text-sm outline-none focus:border-foreground/40"
+                    className="h-11 w-full rounded-xl border border-blue-100 bg-white px-4 text-sm text-slate-900 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
                     {...register("email")}
                     placeholder="you@example.com"
                 />
@@ -64,12 +64,12 @@ export default function LoginForm() {
             </div>
 
             <div className="space-y-1">
-                <label className="text-sm font-medium" htmlFor="password">Password</label>
+                <label className="text-sm font-medium text-slate-700 dark:text-slate-200" htmlFor="password">Password</label>
                 <input
                     id="password"
                     type="password"
                     autoComplete="current-password"
-                    className="h-10 w-full rounded-md border border-black/10 dark:border-white/15 bg-background px-3 text-sm outline-none focus:border-foreground/40"
+                    className="h-11 w-full rounded-xl border border-blue-100 bg-white px-4 text-sm text-slate-900 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
                     {...register("password")}
                     placeholder="••••••"
                 />
@@ -81,13 +81,13 @@ export default function LoginForm() {
             <button
                 type="submit"
                 disabled={isSubmitting || pending}
-                className="h-10 w-full rounded-md bg-foreground text-background text-sm font-semibold hover:opacity-90 disabled:opacity-60"
+                className="h-11 w-full rounded-xl bg-blue-600 text-white text-sm font-semibold shadow-[0_18px_40px_-28px_rgba(37,99,235,0.9)] transition hover:bg-blue-700 disabled:opacity-60"
             >
                 {isSubmitting || pending ? "Logging in..." : "Log in"}
             </button>
 
-            <div className="mt-1 text-center text-sm">
-                Don't have an account? <Link href="/register" className="font-semibold hover:underline">Sign up</Link>
+            <div className="mt-1 text-center text-sm text-slate-500 dark:text-slate-400">
+                Don't have an account? <Link href="/register" className="font-semibold text-blue-600 hover:underline">Sign up</Link>
             </div>
         </form>
     );

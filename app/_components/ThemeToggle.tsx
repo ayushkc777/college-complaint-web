@@ -15,17 +15,23 @@ export default function ThemeToggle() {
 
   useEffect(() => {
     const root = document.documentElement;
-    const apply = (t: Theme) => {
-      if (t === "system") {
-        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        root.setAttribute("data-theme", prefersDark ? "dark" : "light");
-      } else {
-        root.setAttribute("data-theme", t);
-      }
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const applyTheme = (mode: Theme) => {
+      const resolved = mode === "system" ? (media.matches ? "dark" : "light") : mode;
+      root.setAttribute("data-theme", resolved);
+      root.classList.toggle("dark", resolved === "dark");
     };
 
-    apply(theme);
+    applyTheme(theme);
     localStorage.setItem("theme", theme);
+
+    if (theme !== "system") {
+      return;
+    }
+
+    const handleChange = () => applyTheme("system");
+    media.addEventListener("change", handleChange);
+    return () => media.removeEventListener("change", handleChange);
   }, [theme]);
 
   const cycle = () => {
