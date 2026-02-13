@@ -1,7 +1,6 @@
 "use client";
 
 import { useForm } from "react-hook-form";
-import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useState, useTransition } from "react";
@@ -37,8 +36,8 @@ export default function LoginForm() {
                 } else {
                     setError('Login failed');
                 }
-            } catch (err: Error | any) {
-                setError(err.message || 'Login failed');
+            } catch (err: unknown) {
+                setError(err instanceof Error ? err.message : "Login failed");
             }
         })
     };
@@ -86,8 +85,14 @@ export default function LoginForm() {
                 {isSubmitting || pending ? "Logging in..." : "Log in"}
             </button>
 
+            <div className="text-right text-sm">
+                <Link href="/forgot-password" className="font-medium text-blue-600 hover:underline">
+                    Forgot password?
+                </Link>
+            </div>
+
             <div className="mt-1 text-center text-sm text-slate-500 dark:text-slate-400">
-                Don't have an account? <Link href="/register" className="font-semibold text-blue-600 hover:underline">Sign up</Link>
+                Don&apos;t have an account? <Link href="/register" className="font-semibold text-blue-600 hover:underline">Sign up</Link>
             </div>
         </form>
     );

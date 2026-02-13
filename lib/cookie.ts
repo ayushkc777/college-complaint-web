@@ -7,9 +7,11 @@ interface UserData {
     email: string;
     username: string;
     role: string;
+    firstName?: string;
+    lastName?: string;
+    image?: string;
     createdAt: string;
     updatedAt: string;
-    [key: string]: any;
 }
 export const setAuthToken = async (token: string) => {
     const cookieStore = await cookies();

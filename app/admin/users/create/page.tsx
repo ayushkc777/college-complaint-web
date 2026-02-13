@@ -48,8 +48,8 @@ export default function AdminUserCreatePage() {
           throw new Error(response.message || "Create user failed");
         }
         setSuccess("User created successfully.");
-      } catch (err: Error | any) {
-        setError(err.message || "Create user failed");
+      } catch (err: unknown) {
+        setError(err instanceof Error ? err.message : "Create user failed");
       }
     });
   };

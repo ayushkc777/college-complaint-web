@@ -1,7 +1,6 @@
 "use client";
 
 import { useForm } from "react-hook-form";
-import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { RegisterData, registerSchema } from "../schema";
@@ -38,8 +37,8 @@ export default function RegisterForm() {
                     setError('Registration failed');
                 }
 
-            } catch (err: Error | any) {
-                setError(err.message || 'Registration failed');
+            } catch (err: unknown) {
+                setError(err instanceof Error ? err.message : "Registration failed");
             }
         });
         // GO TO LOGIN PAGE

@@ -6,9 +6,18 @@ import { useParams } from "next/navigation";
 import EditUserForm from "./EditUserForm";
 import { getAdminUserById } from "@/lib/api/admin";
 
+type AdminUser = {
+  _id: string;
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  username?: string;
+  role?: string;
+};
+
 export default function AdminUserEditPage() {
   const params = useParams<{ id: string }>();
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<AdminUser | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {

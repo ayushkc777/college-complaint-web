@@ -35,8 +35,8 @@ export default function ProfileForm({ user }: ProfileFormProps) {
           throw new Error(response.message || "Update failed");
         }
         setSuccess("Profile updated successfully.");
-      } catch (err: Error | any) {
-        setError(err.message || "Update failed");
+      } catch (err: unknown) {
+        setError(err instanceof Error ? err.message : "Update failed");
       }
     });
   };

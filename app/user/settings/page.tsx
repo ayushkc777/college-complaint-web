@@ -1,27 +1,26 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { updateUser } from "@/lib/api/auth";
 
 export default function SettingsPage() {
   const [saved, setSaved] = useState(false);
-  const [userId, setUserId] = useState<string | null>(null);
+  const [userId] = useState<string | null>(() => {
+    if (typeof document === "undefined") return null;
+    const match = document.cookie.match(/(?:^|; )user_data=([^;]*)/);
+    if (!match) return null;
+    try {
+      const parsed = JSON.parse(decodeURIComponent(match[1])) as { _id?: string };
+      return parsed._id ?? null;
+    } catch {
+      return null;
+    }
+  });
   const [passwordError, setPasswordError] = useState<string | null>(null);
   const [passwordSuccess, setPasswordSuccess] = useState<string | null>(null);
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-
-  useEffect(() => {
-    const match = document.cookie.match(/(?:^|; )user_data=([^;]*)/);
-    if (!match) return;
-    try {
-      const parsed = JSON.parse(decodeURIComponent(match[1]));
-      setUserId(parsed?._id ?? null);
-    } catch {
-      setUserId(null);
-    }
-  }, []);
 
   const submit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();

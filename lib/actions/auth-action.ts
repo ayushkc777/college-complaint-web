@@ -5,7 +5,7 @@ import { LoginData, RegisterData } from "@/app/(auth)/schema";
 import { setAuthToken, setUserData, clearAuthCookies } from "@/lib/cookie";
 import { redirect } from "next/navigation";
 
-export const handleRegister = async (data: any) => {
+export const handleRegister = async (data: RegisterData) => {
   try {
     // 🔑 MAP FORM DATA → BACKEND DTO (THIS FIXES EVERYTHING)
     const payload = {
@@ -31,10 +31,10 @@ export const handleRegister = async (data: any) => {
       success: false,
       message: response.message || "Registration failed",
     };
-  } catch (error: any) {
+  } catch (error: unknown) {
     return {
       success: false,
-      message: error.message || "Registration failed",
+      message: error instanceof Error ? error.message : "Registration failed",
     };
   }
 };
@@ -58,10 +58,10 @@ export const handleLogin = async (data: LoginData) => {
       success: false,
       message: response.message || "Login failed",
     };
-  } catch (error: any) {
+  } catch (error: unknown) {
     return {
       success: false,
-      message: error.message || "Login failed",
+      message: error instanceof Error ? error.message : "Login failed",
     };
   }
 };

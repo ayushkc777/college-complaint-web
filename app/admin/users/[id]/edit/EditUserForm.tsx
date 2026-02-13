@@ -3,8 +3,17 @@
 import { useState, useTransition } from "react";
 import { updateAdminUser } from "@/lib/api/admin";
 
+type AdminUser = {
+  _id: string;
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  username?: string;
+  role?: string;
+};
+
 type EditUserFormProps = {
-  user: any;
+  user: AdminUser | null;
 };
 
 export default function EditUserForm({ user }: EditUserFormProps) {
@@ -22,13 +31,16 @@ export default function EditUserForm({ user }: EditUserFormProps) {
 
     startTransition(async () => {
       try {
-        const response = await updateAdminUser(user?._id, formData);
+        if (!user?._id) {
+          throw new Error("User not loaded");
+        }
+        const response = await updateAdminUser(user._id, formData);
         if (!response.success) {
           throw new Error(response.message || "Update failed");
         }
         setSuccess("User updated successfully.");
-      } catch (err: Error | any) {
-        setError(err.message || "Update failed");
+      } catch (err: unknown) {
+        setError(err instanceof Error ? err.message : "Update failed");
       }
     });
   };

@@ -1,5 +1,6 @@
 import axios from "./axios";
 import { API } from "./endpoints";
+import { getApiErrorMessage } from "./error";
 
 export const createComplaint = async (formData: FormData) => {
   try {
@@ -9,10 +10,8 @@ export const createComplaint = async (formData: FormData) => {
       },
     });
     return response.data;
-  } catch (error: any) {
-    throw new Error(
-      error.response?.data?.message || error.message || "Complaint submission failed"
-    );
+  } catch (error: unknown) {
+    throw new Error(getApiErrorMessage(error, "Complaint submission failed"));
   }
 };
 
@@ -20,10 +19,8 @@ export const getComplaints = async () => {
   try {
     const response = await axios.get(API.COMPLAINTS);
     return response.data;
-  } catch (error: any) {
-    throw new Error(
-      error.response?.data?.message || error.message || "Failed to load complaints"
-    );
+  } catch (error: unknown) {
+    throw new Error(getApiErrorMessage(error, "Failed to load complaints"));
   }
 };
 
@@ -31,9 +28,7 @@ export const getComplaintById = async (id: string) => {
   try {
     const response = await axios.get(`${API.COMPLAINTS}/${id}`);
     return response.data;
-  } catch (error: any) {
-    throw new Error(
-      error.response?.data?.message || error.message || "Failed to load complaint"
-    );
+  } catch (error: unknown) {
+    throw new Error(getApiErrorMessage(error, "Failed to load complaint"));
   }
 };
